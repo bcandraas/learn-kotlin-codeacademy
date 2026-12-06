@@ -50,7 +50,6 @@ package collections
  */
 
 fun main() {
-    // Setup
     val responsibilities = listOf(
         "feed the chimps",
         "play a random game",
@@ -67,15 +66,13 @@ fun main() {
     val foxiesHealthCheck = mutableMapOf<String, Any?>()
     val chimpsHaveEaten = mutableMapOf("Bonnie" to false, "Jubilee" to false, "Frodo" to false, "Foxie" to false)
 
-    // Each responsibility takes one hour, so this updates the counters and prints progress
     fun completeResponsibility(message: String) {
         timeSpent += 1
         responsibilitiesComplete += 1
         println("$message You've completed $responsibilitiesComplete / $totalResponsibilities responsibilities.")
     }
 
-    // 1. Feeding the chimps
-    println("First, ${responsibilities[0]}.")
+     println("First, ${responsibilities[0]}.")
 
     for (chimp in chimpsHaveEaten.keys) {
         println("Feeding $chimp....")
@@ -84,7 +81,6 @@ fun main() {
 
     completeResponsibility("All chimps have now been fed!")
 
-    // 2. Playing a random game
     println("Next, ${responsibilities[1]}.")
 
     val games = setOf("tug-of-war with a blanket", "catch and throw", "number game")
@@ -93,7 +89,6 @@ fun main() {
 
     completeResponsibility("Each chimp has now played a game of $randomGame!")
 
-    // 3. Health check
     println("Next, ${responsibilities[2]}.")
 
     foxiesHealthCheck["temperature"] = 32.7
@@ -102,19 +97,16 @@ fun main() {
 
     completeResponsibility("Health check done!")
 
-    // Vet notification (challenge 1)
     val temperature = foxiesHealthCheck["temperature"] as? Double
     if (temperature != null && temperature > maxNormalTemperature) {
         println("Temperature is higher than $maxNormalTemperature degrees Celsius. Please notify the vet!")
     }
 
-    // 4. Cleaning the enclosure (challenge 3)
     println("Next, ${responsibilities[3]}.")
     println("Cleaning the enclosure....")
 
     completeResponsibility("The enclosure is clean!")
 
-    // Wrapping up
     val allComplete = responsibilitiesComplete == totalResponsibilities
 
     if (timeSpent <= totalShiftTime && allComplete) {
